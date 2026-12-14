@@ -10,9 +10,9 @@ import java.util.*;
 public class AcademicCastingApp implements AutoCloseable {
 
     // TODO: Replace with your actual database name and access token credentials
-    private static final String DB_NAME = "ar0613$Casting";
-    private static final String DB_USER = "***REMOVED***";
-    private static final String DB_PASSWORD = "***REMOVED***";
+    private static final String DB_NAME = "";
+    private static final String DB_USER = "";
+    private static final String DB_PASSWORD = "";
 
     // =========================================================================
     // PREPARED SQL STATEMENTS (Strictly matching Academic Casting Database Schema)
