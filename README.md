@@ -1,137 +1,167 @@
- <div align="center">
-
 # Academic Casting Database Manager
 
-**A relational database and Java application for managing theatrical productions, character breakdowns, and actor casting.**
+<div align="center">
 
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white)
-![SQL](https://img.shields.io/badge/Database-SQL-blue?style=flat-square)
+**A Java and MariaDB application for managing theatrical productions, actors, character requirements, and casting decisions.**
+
+[![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
+[![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white)](https://mariadb.org/)
+[![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
 
 </div>
-
----
 
 ## Overview
 
-An academic database project developed for CMPT 307, designed to organize theatrical productions, character requirements, and actor information within a relational database.
+The Academic Casting Database Manager (ACD) is a command-line application developed for CMPT 307. It provides a centralized database for organizing theatrical productions, maintaining actor profiles, tracking performance experience, and evaluating potential casting matches.
 
-The project combines a MariaDB database with a Java command-line application, allowing users to manage production information, track actor skills and performance credits, and identify potential casting matches based on character requirements.
+The application uses Java, JDBC, and MariaDB to query and update a relational database. Its casting matcher evaluates actors against character requirements using both strict and flexible matching criteria.
 
 ## Database Design
 
-The database consists of seven interconnected tables, designed around the relationships between theatrical productions, characters, actors, and their respective skills and performance histories.
+The database was designed using an Entity Relationship Diagram (ERD) and a relational schema to organize productions, actors, characters, and theatrical skills.
 
-### Entity Relationship Diagram (ERD)
+### Entity Relationship Diagram
 
-<!-- Replace with your hand-drawn ERD -->
-<div align="center">
+<img width="969" height="700" alt="Screenshot 2026-12-13 at 7 10 51 PM" src="https://github.com/user-attachments/assets/9c9c0863-e8ad-49e4-8ef4-ae0f7ce9a686" />
 
-<img src="docs/erd.png" alt="Academic Casting Database Entity Relationship Diagram" width="850" />
-
-*Entity relationship diagram illustrating the database structure and relationships.*
-
-</div>
 
 ### Relational Schema
 
-<!-- Replace with your hand-drawn relational schema -->
-<div align="center">
+<img width="876" height="489" alt="Screenshot 2026-12-13 at 7 10 32 PM" src="https://github.com/user-attachments/assets/0fcef989-171d-4b51-84c9-638caaddb671" />
 
-<img src="docs/relational-schema.png" alt="Academic Casting Database Relational Schema" width="850" />
 
-*Relational schema showing tables, attributes, primary keys, and foreign keys.*
+## Database Structure
 
-</div>
+The database consists of seven tables:
 
-### Database Tables
+| Table | Description |
+|---|---|
+| `Title` | Stores production information, including title, playwright, composer, runtime, and cast size. |
+| `Character` | Stores character descriptions, casting requirements, and production associations. |
+| `Actor` | Stores actor profiles, including age range, vocal range, race, and gender. |
+| `SkillCatalog` | Maintains the catalog of theatrical skills. |
+| `CharacterSkill` | Connects characters to their required skills. |
+| `ActorSkill` | Tracks actors' skills and whether they have completed them. |
+| `Resume` | Connects actors to characters they have previously performed. |
 
-| Table | Purpose |
-|:---|:---|
-| `Title` | Theatrical productions and production information |
-| `Character` | Character descriptions, casting requirements, and role types |
-| `Actor` | Actor profiles, demographic information, and vocal ranges |
-| `SkillCatalog` | Central catalog of theatrical skills |
-| `CharacterSkill` | Required skills associated with individual characters |
-| `ActorSkill` | Actor skills and their completion status |
-| `Resume` | Relationships between actors and their performance credits |
+The `CharacterSkill`, `ActorSkill`, and `Resume` tables implement many-to-many relationships.
 
 ## Features
 
-- **Production Management** — Browse productions, including playwrights, production types, runtime, cast size, and other production details.
-- **Character Breakdowns** — View character descriptions, role classifications, age ranges, vocal requirements, and required skills.
-- **Actor Profiles** — Manage actor information, including vocal range, age range, gender, and race.
-- **Skill Tracking** — Maintain a shared skill catalog and track individual actor proficiency and completed skills.
-- **Casting Matcher** — Identify potential actors for individual characters using configurable matching criteria.
-- **Performance Resumes** — Track an actor's previous roles and associated productions.
+- **Production Management:** Browse productions and their associated character breakdowns.
+- **Character Management:** View character descriptions, casting requirements, and required skills.
+- **Actor Management:** Browse actor profiles, skills, and performance resumes.
+- **Casting Matcher:** Evaluate potential actors for a character using strict or flexible matching.
+- **Actor Registration:** Add new actors to the database.
+- **Production Registration:** Add new productions and their associated information.
+- **Character Registration:** Create characters and assign required skills.
+- **Skill Tracking:** Update an actor's skill completion status.
+- **Resume Management:** Record an actor's previous performance credits.
 
 ## Casting Matcher
 
-The casting matcher offers two approaches to identifying potential actors for a character.
+The application provides two approaches to evaluating potential casting matches.
 
-| Matching Mode | Criteria |
-|:---|:---|
-| **Strict Matching** | Matches vocal range, gender, race, overlapping age range, and all required completed skills. |
-| **Flexible Matching** | Matches vocal range and overlapping age range, then ranks actors by completed required skills. |
+| Criteria | Strict Matching | Flexible Matching |
+|---|---|---|
+| Vocal range | Required match | Required match |
+| Age range | Overlapping range | Overlapping range |
+| Gender | Required match when specified | Not filtered |
+| Race | Required match when specified | Not filtered |
+| Required skills | All must be completed | Ranked by completed skills |
 
-Strict matching identifies actors who satisfy every specified requirement, while flexible matching provides a broader selection of candidates based on skill completion.
+Strict matching returns actors who satisfy all specified character requirements, including every required skill.
 
-## Application
-
-The Java application provides an interactive command-line interface for working with the database.
-
-| Option | Function |
-|:---|:---|
-| 1 | Browse productions and character breakdowns |
-| 2 | Run the casting matcher |
-| 3 | Browse actors, skills, and resumes |
-| 4 | Add a new actor |
-| 5 | Add a new production |
-| 6 | Add a character to a production |
-| 7 | Update actor skill status |
-| 8 | Record a performance credit |
+Flexible matching prioritizes vocal range and age compatibility, then ranks actors according to the proportion of required skills they have completed.
 
 ## Technologies
 
-- **Java** — Application logic, database connectivity, and user interaction.
-- **MariaDB** — Relational database management.
-- **SQL** — Database creation, relationships, queries, and data manipulation.
-- **JDBC** — Java-to-database connectivity.
-- **Prepared Statements** — Parameterized database queries and updates.
-- **SSH Tunneling** — Secure connection to the university-hosted database server.
+- **Java** – Application logic and command-line interface.
+- **MariaDB** – Relational database management.
+- **JDBC** – Java database connectivity.
+- **SQL** – Database queries and data manipulation.
+- **Prepared Statements** – Parameterized database operations.
+- **SSH Tunneling** – Secure connection to the university database server.
 
 ## Getting Started
 
-**Requirements:**
-- JDK 17 or later.
-- MariaDB database.
-- MariaDB JDBC driver.
-- Access to the configured database server and SSH tunnel.
+### Requirements
 
-### Database Setup
+- Java JDK 17 or later
+- MariaDB JDBC driver
+- Access to the Westminster CMPT 307 database service
+- CMPT 307 SSH access credentials and private key
 
-Import the provided SQL file into your MariaDB database:
+### 1. Obtain Database Access
+
+Database access is provided through Westminster University's CMPT 307 database service.
+
+Visit the [CMPT 307 Database Portal](https://cs.westminsteru.edu/cmpt307/) and follow the course instructions to generate your database access token.
+
+You will need the database credentials provided by the portal to connect to the application.
+
+**Keep your token and SSH private key private. Never commit credentials to your repository.**
+
+### 2. Open the SSH Tunnel
+
+The application connects to the university's MariaDB server through an SSH tunnel.
+
+Open a terminal and establish the tunnel:
 
 ```bash
-mariadb -u <username> -p 'ar0613$Casting' < 'ar0613$Casting.sql'
+ssh -i id_ecdsa.cmpt307 -L 5000:localhost:3306 -p 2322 student@cs.westminsteru.edu
 ```
 
-### Connect to the Database
+This forwards your local port `5000` to the MariaDB server's port `3306`.
 
-The application connects through an SSH tunnel forwarding local port `5000` to the database server's port `3306`.
+Keep the SSH connection open while using the application.
 
-### Compile and Run
+### 3. Configure the JDBC Driver
+
+Download the MariaDB JDBC driver and place the `.jar` file in your project directory.
+
+### 4. Compile and Run
+
+Compile the application:
 
 ```bash
 javac -cp mariadb-java-client.jar AcademicCastingApp.java
+```
 
+Run the application with your database credentials:
+
+```bash
 java -cp ".:mariadb-java-client.jar" AcademicCastingApp \
   -dbname "ar0613$Casting" \
-  -user "<username>" \
-  -password "<password>"
+  -user "<token-username>" \
+  -password "<token-password>"
 ```
+
+Replace the placeholders with the credentials generated through the CMPT 307 portal.
+
+## Project Structure
+
+```text
+AcademicCastingDatabase/
+├── AcademicCastingApp.java
+├── ar0613$Casting.sql
+├── docs/
+│   ├── erd.png
+│   └── relational-schema.png
+└── mariadb-java-client.jar
+```
+
+The SQL file contains the database schema and sample data used during development. The hand-drawn diagrams document the database design.
+
+
+### Contributors
+
+<a href="https://github.com/Scottd28/ChatRoom/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Scottd28/ChatRoom" alt="Contributors" />
+</a>
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Acknowledgments
 
-Developed as part of CMPT 307 at Westminster University.
-
+Developed as part of **CMPT 307 – Database Systems** at Westminster University.
